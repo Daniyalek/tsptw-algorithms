@@ -1,0 +1,239 @@
+{
+  "cpu_limit_seconds": 0.125,
+  "timing_clock": "time.process_time",
+  "reported_clock_resolution": 1e-07,
+  "python": "3.12.2",
+  "datasets": {
+    "medium_050": {
+      "phase1": {
+        "instances": 10000,
+        "customers": [
+          49
+        ],
+        "success": 5248,
+        "failures": 4752,
+        "status_counts": {
+          "dead_end": 4752,
+          "success": 5248
+        },
+        "failure_pct": 47.52,
+        "reference_matches": 5248,
+        "mean_gap_pct": 96.42596662324495,
+        "mean_distance": 2532.4561620679033,
+        "mean_cpu_seconds": 4.53125e-05,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.015625,
+        "total_cpu_seconds": 0.453125,
+        "expanded": 479479,
+        "backtracks": 0,
+        "forward_prunes": 0,
+        "precedence_skips": 0,
+        "dominated": 0
+      },
+      "phase2": {
+        "instances": 10000,
+        "customers": [
+          49
+        ],
+        "success": 9922,
+        "failures": 78,
+        "status_counts": {
+          "success": 9922,
+          "timeout": 78
+        },
+        "failure_pct": 0.78,
+        "reference_matches": 9922,
+        "mean_gap_pct": 94.00372769955524,
+        "mean_distance": 2521.360562580432,
+        "mean_cpu_seconds": 0.0057515625,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.125,
+        "total_cpu_seconds": 57.515625,
+        "expanded": 13424955,
+        "backtracks": 17375471,
+        "forward_prunes": 10677131,
+        "precedence_skips": 100181548,
+        "dominated": 4443231
+      },
+      "paired": {
+        "both_success": 5248,
+        "phase2_only": 4674,
+        "phase1_only": 0,
+        "both_failed": 78
+      }
+    },
+    "hard_050": {
+      "phase1": {
+        "instances": 10000,
+        "customers": [
+          49
+        ],
+        "success": 2745,
+        "failures": 7255,
+        "status_counts": {
+          "success": 2745,
+          "dead_end": 7255
+        },
+        "failure_pct": 72.55,
+        "reference_matches": 2742,
+        "mean_gap_pct": 1.532019063770675,
+        "mean_distance": 2639.4145815781167,
+        "mean_cpu_seconds": 4.0625e-05,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.0625,
+        "total_cpu_seconds": 0.40625,
+        "expanded": 477798,
+        "backtracks": 0,
+        "forward_prunes": 0,
+        "precedence_skips": 0,
+        "dominated": 0
+      },
+      "phase2": {
+        "instances": 10000,
+        "customers": [
+          49
+        ],
+        "success": 9999,
+        "failures": 1,
+        "status_counts": {
+          "success": 9999,
+          "timeout": 1
+        },
+        "failure_pct": 0.01,
+        "reference_matches": 9987,
+        "mean_gap_pct": 1.431612371342065,
+        "mean_distance": 2596.7580531960903,
+        "mean_cpu_seconds": 0.0007328125,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.1875,
+        "total_cpu_seconds": 7.328125,
+        "expanded": 689686,
+        "backtracks": 200710,
+        "forward_prunes": 20955,
+        "precedence_skips": 17471023,
+        "dominated": 7158
+      },
+      "paired": {
+        "both_success": 2745,
+        "phase2_only": 7254,
+        "phase1_only": 0,
+        "both_failed": 1
+      }
+    },
+    "medium_50_customers": {
+      "phase1": {
+        "instances": 500,
+        "customers": [
+          50
+        ],
+        "success": 273,
+        "failures": 227,
+        "status_counts": {
+          "dead_end": 227,
+          "success": 273
+        },
+        "failure_pct": 45.4,
+        "reference_matches": 0,
+        "mean_gap_pct": null,
+        "mean_distance": 2585.155117843551,
+        "mean_cpu_seconds": 0.0,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.0,
+        "total_cpu_seconds": 0.0,
+        "expanded": 24507,
+        "backtracks": 0,
+        "forward_prunes": 0,
+        "precedence_skips": 0,
+        "dominated": 0
+      },
+      "phase2": {
+        "instances": 500,
+        "customers": [
+          50
+        ],
+        "success": 490,
+        "failures": 10,
+        "status_counts": {
+          "success": 490,
+          "timeout": 10
+        },
+        "failure_pct": 2.0,
+        "reference_matches": 0,
+        "mean_gap_pct": null,
+        "mean_distance": 2574.813998032565,
+        "mean_cpu_seconds": 0.00696875,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.125,
+        "total_cpu_seconds": 3.484375,
+        "expanded": 856440,
+        "backtracks": 1117753,
+        "forward_prunes": 696008,
+        "precedence_skips": 5700268,
+        "dominated": 286304
+      },
+      "paired": {
+        "both_success": 273,
+        "phase2_only": 217,
+        "phase1_only": 0,
+        "both_failed": 10
+      }
+    },
+    "hard_50_customers": {
+      "phase1": {
+        "instances": 500,
+        "customers": [
+          50
+        ],
+        "success": 130,
+        "failures": 370,
+        "status_counts": {
+          "dead_end": 370,
+          "success": 130
+        },
+        "failure_pct": 74.0,
+        "reference_matches": 0,
+        "mean_gap_pct": null,
+        "mean_distance": 2669.244491559177,
+        "mean_cpu_seconds": 0.0,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.0,
+        "total_cpu_seconds": 0.0,
+        "expanded": 24339,
+        "backtracks": 0,
+        "forward_prunes": 0,
+        "precedence_skips": 0,
+        "dominated": 0
+      },
+      "phase2": {
+        "instances": 500,
+        "customers": [
+          50
+        ],
+        "success": 500,
+        "failures": 0,
+        "status_counts": {
+          "success": 500
+        },
+        "failure_pct": 0.0,
+        "reference_matches": 0,
+        "mean_gap_pct": null,
+        "mean_distance": 2635.426521087638,
+        "mean_cpu_seconds": 0.0006875,
+        "median_cpu_seconds": 0.0,
+        "max_cpu_seconds": 0.015625,
+        "total_cpu_seconds": 0.34375,
+        "expanded": 35713,
+        "backtracks": 10790,
+        "forward_prunes": 1092,
+        "precedence_skips": 924686,
+        "dominated": 399
+      },
+      "paired": {
+        "both_success": 130,
+        "phase2_only": 370,
+        "phase1_only": 0,
+        "both_failed": 0
+      }
+    }
+  }
+}
