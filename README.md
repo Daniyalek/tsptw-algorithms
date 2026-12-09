@@ -1,63 +1,196 @@
-# مسئلهٔ فروشندهٔ دوره‌گرد با پنجره‌های زمانی
+# TSPTW Algorithms
 
-پروژهٔ درس هوش مصنوعی، فازهای ۱ و ۲. اجرای کد به Python 3.10 یا جدیدتر نیاز دارد و همهٔ وابستگی‌ها در کتابخانهٔ استاندارد پایتون هستند.
+**Implementation and Evaluation of Algorithms for the Traveling Salesman Problem with Time Windows (TSPTW)**
 
-## اجرا
+This repository contains the implementation and experimental evaluation of algorithms for solving the **Traveling Salesman Problem with Time Windows (TSPTW)** as part of an Artificial Intelligence course project.
 
-پس از استخراج فایل ZIP، ترمینال را در پوشهٔ `TSPTW_Phases_1_2` باز کنید. ارزیابی کامل هردو فاز با یک دستور اجرا می‌شود و نتایج را در پوشهٔ جدیدی می‌نویسد.
+The current implementation covers **Phase 1 (Greedy-C)** and **Phase 2 (Constraint Satisfaction Problem - CSP)**.
 
-```shell
-python evaluate.py --output-dir rerun
+---
+
+## Project Overview
+
+The Traveling Salesman Problem with Time Windows (TSPTW) is a routing optimization problem in which a vehicle must visit every customer exactly once, satisfy each customer's time window, and return to the depot while minimizing the total travel distance.
+
+Each customer has:
+- A geographical location.
+- An earliest service time.
+- A latest service time.
+
+A valid solution must respect all time-window constraints while completing the tour.
+
+## Implemented Algorithms
+
+### Phase 1 — Greedy-C
+
+A greedy heuristic that selects the next feasible unvisited customer with the earliest closing time.
+
+**Key Features:**
+- Earliest-deadline-first customer selection.
+- Customer ID as a tie-breaking rule.
+- Detection and reporting of dead ends.
+- Analysis of the Greedy Trap phenomenon.
+
+### Phase 2 — Constraint Satisfaction Problem (CSP)
+
+A Backtracking Search algorithm designed to find feasible tours while pruning unpromising search branches.
+
+**Key Features:**
+- Depth-First Search with backtracking.
+- Feasibility-based pruning.
+- Slack-based variable ordering.
+- Earliest-deadline-first initial search.
+- Detection of infeasible branches.
+- Validation of completed tours.
+
+---
+
+## Repository Structure
+
+```text
+tsptw-algorithms/
+│
+├── data/
+│   ├── hard_050.pkl
+│   ├── medium_050.pkl
+│   ├── hard_50_customers.csv
+│   ├── medium_50_customers.csv
+│   ├── lkh_hard_050.csv
+│   ├── lkh_medium_050.csv
+│   └── PIP-LICENSE.txt
+│
+├── results/
+│   ├── greedy_trap.json
+│   ├── instances.csv
+│   └── summary.json
+│
+├── rerun/
+│   └── Experimental rerun outputs
+│
+├── phase1.py
+├── phase2.py
+├── utils.py
+├── evaluate.py
+├── generate_extra.py
+│
+├── README.md
+└── TSPTW_Report_Phases_1_2.pdf
 ```
 
-برای اجرای مستقل هر فاز روی پنج نمونهٔ اول و چاپ نتیجهٔ هر نمونه به شکل JSON:
+## Requirements
 
-```shell
+- Python 3.10 or later.
+- No external Python packages are required.
+- All dependencies are included in the Python standard library.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Daniyalek/tsptw-algorithms.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd tsptw-algorithms
+```
+
+## Usage
+
+### Run Phase 1 — Greedy-C
+
+```bash
 python phase1.py data/hard_050.pkl --limit 5
+```
+
+### Run Phase 2 — CSP Backtracking
+
+```bash
 python phase2.py data/hard_050.pkl --limit 5
 ```
 
-برای مقایسه فقط روی داده‌های کلاس، مسیر فایل‌ها و سقف CPU اعلام‌شده را به برنامه بدهید. در مثال زیر بودجهٔ ۰٫۱۲۵ ثانیه همان بودجهٔ گزارش است.
+### Run Experimental Evaluation
 
-```shell
+Evaluate both algorithms using the default datasets:
+
+```bash
+python evaluate.py --output-dir rerun
+```
+
+Run evaluation on specific datasets with a CPU time limit:
+
+```bash
 python evaluate.py data/medium_050.pkl data/hard_050.pkl --cpu-limit 0.125 --output-dir rerun
 ```
 
-`--limit` تعداد نمونه‌های خوانده‌شده از ابتدای هر فایل را محدود می‌کند. زمان آماده‌سازی ورودی و ماتریس مشترک فاصله خارج از سقف جست‌وجو است. آماده‌سازی اختصاصی CSP، جست‌وجو و اعتبارسنجی تور در سقف همان فاز محاسبه می‌شوند. زمان هر نمونه با `time.process_time()` سنجیده می‌شود.
+The `--limit` argument can be used to restrict the number of instances processed.
 
-## الگوریتم‌ها
+## Experimental Results
 
-- `phase1.py` در هر گام از میان مشتریان قابل‌دسترس و بازدیدنشده، مشتری با کمترین مهلت پایان را برمی‌دارد. تساوی با شناسهٔ کوچکتر حل می‌شود. در بن‌بست، مسیر طی‌شده و شناسهٔ مشتریان مسدود در خروجی ثبت می‌شوند.
-- `phase2.py` جایگاه‌های تور را با جست‌وجوی عمقی و عقب‌گرد پر می‌کند. با ورود به هر وضعیت، امکان رسیدن مستقیم و به‌موقع به تک‌تک مشتریان باقی‌مانده بررسی می‌شود. ابتدا یک مسیر با اولویت نزدیک‌ترین مهلت و با همین هرس‌ها امتحان می‌شود. اگر آن مسیر رد شد، جست‌وجوی کامل با ترتیب صعودی `u − t` ادامه می‌یابد. در تساویِ Slack، یال کوتاه‌تر و سپس شناسهٔ کوچکتر اولویت دارد. محدودیت بازگشت انبار، تقدم اجباری و ثبت زودترین زمان یک وضعیتِ شکست‌خورده، شاخه‌های بی‌نتیجه را هرس می‌کنند.
-- `utils.py` ورودی، ماتریس فاصله، شبیه‌سازی ورود و انتظار، هزینهٔ مسافت و تابع مستقل `is_feasible(instance, tour)` را فراهم می‌کند. برای خروجی موفق، چک کامل تور با `inspect_tour` انجام می‌شود که همان منطق `is_feasible` را اجرا می‌کند و زمان‌بندی را هم می‌دهد.
-- `evaluate.py` هر دو فاز را روی نمونه‌های یکسان اجرا می‌کند. وضعیت `dead_end` بن‌بست Greedy-C، `exhausted` رد شدن همهٔ شاخه‌های CSP، و `timeout` پایان سقف CPU را نشان می‌دهد. `instances.csv` نتیجهٔ ردیف‌به‌ردیف، `summary.json` معیارهای تجمیعی و `greedy_trap.json` ردپای نمونهٔ سخت گزارش را دارد.
+The evaluation framework generates the following outputs:
 
-مسیر معتبر به شکل `[0, ..., 0]` است، همهٔ مشتریان را دقیقاً یک بار می‌بیند و زمان شروع خدمت هر گره را در پنجره نگه می‌دارد. حرکت از نخستین زمان مجاز نامنفی انبار شروع می‌شود. انتظار بر مسافت اثری ندارد. زمان خدمت صفر است و هزینه با جمع فاصلهٔ اقلیدسی یال‌ها تا بازگشت به انبار محاسبه می‌شود. فاز ۲ در اولین تور معتبر متوقف می‌شود.
+| File | Description |
+|---|---|
+| `instances.csv` | Instance-level experimental results |
+| `summary.json` | Aggregated performance metrics |
+| `greedy_trap.json` | Detailed trace of a difficult Greedy-C instance |
 
-## قالب ورودی
+The evaluation distinguishes between:
+- `dead_end`: Greedy-C reaches a dead end.
+- `exhausted`: CSP exhausts all search branches.
+- `timeout`: The CPU time limit is reached.
 
-- **PKL بنچمارک PIP** فهرستی از نمونه‌ها با آرایه‌های `(coordinates, service_times, opening, closing)`. فقط داده‌های سادهٔ پایتون خوانده می‌شوند. آرایهٔ زمان خدمت باید صفر باشد.
-- **CSV** ستون‌های `id,x,y,l,u` با ستون اختیاری `instance` برای قراردادن چند نمونه در یک فایل.
-- **JSON** یک شیء یا فهرستی از اشیا، هرکدام با `id` اختیاری و آرایهٔ `nodes`. هر عنصر `nodes` فیلدهای `id,x,y,l,u` دارد.
+The evaluation uses a CPU time budget of **0.125 seconds per instance per phase**.
 
-شناسهٔ گره‌ها از صفر و به‌صورت پیوسته است. شناسهٔ ۰ برای انبار است. نمونهٔ یک ورودی CSV:
+## Datasets
 
-```csv
-id,x,y,l,u
-0,0,0,0,20
-1,1,0,5,10
-2,2,0,6,13
-```
+The project uses two main benchmark datasets:
 
-برای محاسبهٔ شکاف، فایل اختیاریِ کنار داده با نام `lkh_<data-stem>.csv` و ستون‌های `instance,reference_length` خوانده می‌شود. متوسط شکاف برابر میانگین درصد اختلاف مسافت تورهای موفق با رکورد مرجع همان نمونه‌هاست. ردیف‌های فاقد مرجع در این میانگین وارد نمی‌شوند. متوسط مسافت هر فاز روی تورهای موفق همان فاز است.
+- **Medium:** 10,000 instances with 49 customers and one depot.
+- **Hard:** 10,000 instances with 49 customers and one depot.
 
-## منشأ داده و بازتولید
+Additional datasets containing 500 instances each, with 50 customers and one depot, are also provided.
 
-- فایل‌های `medium_050.pkl` و `hard_050.pkl` همان داده‌های منتشرشدهٔ `tsptw50_medium.pkl` و `tsptw50_hard.pkl` از مخزن مقالهٔ Bi و همکاران هستند و فقط نام فایل تغییر کرده است. هر مجموعه ۱۰٬۰۰۰ نمونه با ۴۹ مشتری و یک انبار دارد. فایل‌های `lkh_*.csv` مسافت‌های مرجع منتشرشده را با شناسهٔ ردیف ثبت می‌کنند. در مجموعهٔ سخت ۱۲ ردیف بدون مسیر مرجع کامل کنار گذاشته شده‌اند. مجوز MIT مخزن در `data/PIP-LICENSE.txt` آمده است. [مخزن داده در نسخهٔ استفاده‌شده](https://github.com/jieyibi/PIP-constraint/tree/d536290aac68157508428600e9f15ebf5cc3d8c2/data/TSPTW)
-- فایل‌های `medium_50_customers.csv` و `hard_50_customers.csv` آزمون تکمیلیِ تولیدشده با ۵۰ مشتری و یک انبار هستند. اسکریپت زیر هر دو را با بذر ثابت و ۵۰۰ نمونه در هر سختی بازتولید می‌کند. در متوسط، پنجره مستقل از مسیر نمونه‌برداری شده است. در سخت، پنجره‌ها پیرامون زمان ورود یک ترتیب تصادفی ساخته می‌شوند تا یک تور معتبر وجود داشته باشد. [مقالهٔ PIP، NeurIPS 2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/a9d2a5fd12d34250c21b5e4fa8d906b0-Abstract-Conference.html)
+The benchmark datasets originate from the PIP-constraint repository. The corresponding MIT license is included in `data/PIP-LICENSE.txt`.
 
-```shell
+Reference tour lengths are provided in the corresponding `lkh_*.csv` files.
+
+## Additional Dataset Generation
+
+Additional test instances can be generated using:
+
+```bash
 python generate_extra.py --count 500 --output-dir data
 ```
 
-Starter Kit درس، فایل‌های اختصاصی کلاس و مقدار عددی سقف CPU در مواد دریافتی نبودند. ماژول مشترک براساس مشخصات برگهٔ پروژه نوشته شده و نام داده‌های معیار برای اجرای بسته به نسخهٔ عمومی اشاره دارد. سقف انتخابی ارزیابی ۰٫۱۲۵ ثانیهٔ CPU برای هر نمونه و هر فاز است.
+This script generates medium and hard datasets using a fixed random seed.
+
+## Project Report
+
+The detailed report for the first two project phases is available here:
+
+**[TSPTW Report — Phases 1 & 2](TSPTW_Report_Phases_1_2.pdf)**
+
+## Current Development Status
+
+| Phase | Description | Status |
+|---|---|---|
+| Phase 1 | Greedy-C | Completed |
+| Phase 2 | CSP / Backtracking Search | Completed |
+| Phase 3 | Upcoming | Planned |
+| Phase 4 | Upcoming | Planned |
+
+---
+
+## References
+
+1. Bi et al., *PIP-Constraint: Learning to Solve Routing Problems with Time Windows*, NeurIPS 2024.
+2. [PIP-Constraint — Official Repository](https://github.com/jieyibi/PIP-constraint)
+
+---
+
+**Project:** Traveling Salesman Problem with Time Windows (TSPTW)  
+**Language:** Python  
+**Course:** Artificial Intelligence
