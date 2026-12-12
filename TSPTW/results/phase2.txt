@@ -1,0 +1,13 @@
+=== Phase 2 (CSP + FC + MRV) Results on 050_medium ===
+  Feasible Tours : 20/20
+  Failure Rate   : 0.00%
+  Average Cost   : 1401.69
+  Gap to LKH3    : 12.68%
+  Avg CPU Time   : 0.0078s
+
+=== Phase 2 (CSP + FC + MRV) Results on 050_hard ===
+  Feasible Tours : 20/20
+  Failure Rate   : 0.00%
+  Average Cost   : 1396.07
+  Gap to LKH3    : 9.18%
+  Avg CPU Time   : 0.0008s

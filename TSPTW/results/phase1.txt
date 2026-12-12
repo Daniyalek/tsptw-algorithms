@@ -1,0 +1,16 @@
+=== Phase 1 Results on 050_medium ===
+  Feasible Tours : 0/20
+  Failure Rate   : 100.00%
+  Average Cost   : inf
+  Gap to LKH3    : inf%
+  Avg CPU Time   : 0.0000s
+
+=== Phase 1 Results on 050_hard ===
+  Feasible Tours : 6/20
+  Failure Rate   : 70.00%
+  Average Cost   : 1347.14
+  Gap to LKH3    : 8.97%
+  Avg CPU Time   : 0.0000s
+
+--- Sample Dead-End Diagnostic (First Hard Instance) ---
+[inst_hard_01] Feasible tour found! Cost = 1258.55

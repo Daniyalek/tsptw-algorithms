@@ -4,7 +4,7 @@
 
 This repository contains the implementation and experimental evaluation of algorithms for solving the **Traveling Salesman Problem with Time Windows (TSPTW)** as part of an Artificial Intelligence course project.
 
-The current implementation covers **Phase 1 (Greedy-C)** and **Phase 2 (Constraint Satisfaction Problem - CSP)**.
+The project covers **Phase 1 (Greedy-C)**, **Phase 2 (Constraint Satisfaction Problem)**, and **Phase 3 (Local Search)**.
 
 ---
 
@@ -43,6 +43,10 @@ A Backtracking Search algorithm designed to find feasible tours while pruning un
 - Detection of infeasible branches.
 - Validation of completed tours.
 
+### Phase 3 — Local Search
+
+The [Phase 3 solver](TSPTW/phase3.py) starts from a feasible Phase 2 tour and uses the remaining CPU budget to improve it with **Hill Climbing** or **Simulated Annealing**. It samples Relocate, Swap and 2-Opt moves, checks time-window feasibility before accepting a move, and returns the best feasible tour it found.
+
 ---
 
 ## Repository Structure
@@ -67,6 +71,13 @@ tsptw-algorithms/
 ├── rerun/
 │   └── Experimental rerun outputs
 │
+├── TSPTW/
+│   ├── phase1.py, phase2.py, phase3.py
+│   ├── data/                     # 50-customer text benchmarks
+│   ├── solutions_reference/      # LKH3 reference costs
+│   ├── results/                  # Phase 1–3 benchmark outputs
+│   └── test_starter_kit.py
+│
 ├── phase1.py
 ├── phase2.py
 ├── utils.py
@@ -74,14 +85,15 @@ tsptw-algorithms/
 ├── generate_extra.py
 │
 ├── README.md
-└── TSPTW_Report_Phases_1_2.pdf
+├── TSPTW_Report_Phases_1_2.pdf
+└── TSPTW_Phase_3_Report.pdf
 ```
 
 ## Requirements
 
 - Python 3.10 or later.
-- No external Python packages are required.
-- All dependencies are included in the Python standard library.
+- The solvers and tests use the Python standard library.
+- Install `matplotlib` with `python -m pip install matplotlib` to generate the optional Phase 3 convergence plot.
 
 ## Installation
 
@@ -111,9 +123,28 @@ python phase1.py data/hard_050.pkl --limit 5
 python phase2.py data/hard_050.pkl --limit 5
 ```
 
+### Run Phase 3 — Hill Climbing or Simulated Annealing
+
+From the repository root, run either solver on the bundled text benchmarks:
+
+```bash
+python TSPTW/phase3.py --method hc --time_limit 2.0 --seed 42
+python TSPTW/phase3.py --method sa --time_limit 2.0 --seed 42
+```
+
+Add `--plot` to write `phase3_convergence.png` in your working directory. The plot compares both methods on the first medium instance. The CPU budget applies per instance. The number of moves evaluated within that budget can vary by machine, even with the same seed.
+
+Run the included tests and the Phase 1–2 solvers on the same text benchmarks:
+
+```bash
+python TSPTW/test_starter_kit.py
+python TSPTW/phase1.py
+python TSPTW/phase2.py --time_limit 2.0
+```
+
 ### Run Experimental Evaluation
 
-Evaluate both algorithms using the default datasets:
+Evaluate the original Phase 1–2 solvers using the default datasets:
 
 ```bash
 python evaluate.py --output-dir rerun
@@ -144,6 +175,19 @@ The evaluation distinguishes between:
 
 The evaluation uses a CPU time budget of **0.125 seconds per instance per phase**.
 
+### Phase 3 Benchmark Results
+
+The [archived Phase 3 benchmark](TSPTW/results/phase3/summary.json) used seed 42 and a 2-second CPU budget per instance. The table shows the average reduction from the Phase 2 starting tours.
+
+| Dataset | Method | Feasible tours | Average route-length reduction |
+|---|---|---:|---:|
+| Medium | Hill Climbing | 20 / 20 | 22.32% |
+| Medium | Simulated Annealing | 20 / 20 | 22.92% |
+| Hard | Hill Climbing | 20 / 20 | 3.29% |
+| Hard | Simulated Annealing | 20 / 20 | 3.30% |
+
+The archive also includes [per-instance routes and costs](TSPTW/results/phase3/instances.csv), [convergence samples](TSPTW/results/phase3/convergence.csv), and a [convergence plot](TSPTW/results/phase3/convergence.png).
+
 ## Datasets
 
 The project uses two main benchmark datasets:
@@ -157,6 +201,8 @@ The benchmark datasets originate from the PIP-constraint repository. The corresp
 
 Reference tour lengths are provided in the corresponding `lkh_*.csv` files.
 
+The [`TSPTW/data/`](TSPTW/data/) text benchmarks are a separate set of 20 medium and 20 hard instances, each with 50 customers and a depot. Their [LKH3 reference costs](TSPTW/solutions_reference/lkh3_benchmarks.json) are bundled alongside them.
+
 ## Additional Dataset Generation
 
 Additional test instances can be generated using:
@@ -169,9 +215,8 @@ This script generates medium and hard datasets using a fixed random seed.
 
 ## Project Report
 
-The detailed report for the first two project phases is available here:
-
-**[TSPTW Report — Phases 1 & 2](TSPTW_Report_Phases_1_2.pdf)**
+- [TSPTW Report — Phases 1 & 2](TSPTW_Report_Phases_1_2.pdf)
+- [TSPTW Report — Phase 3](TSPTW_Phase_3_Report.pdf)
 
 ## Current Development Status
 
@@ -179,7 +224,7 @@ The detailed report for the first two project phases is available here:
 |---|---|---|
 | Phase 1 | Greedy-C | Completed |
 | Phase 2 | CSP / Backtracking Search | Completed |
-| Phase 3 | Upcoming | Planned |
+| Phase 3 | Local Search / Simulated Annealing | Completed |
 | Phase 4 | Upcoming | Planned |
 
 ---

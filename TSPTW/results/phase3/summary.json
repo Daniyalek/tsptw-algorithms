@@ -1,0 +1,119 @@
+{
+  "seed": 42,
+  "cpu_seconds": 2.0,
+  "single_operator_cpu_seconds": 0.25,
+  "datasets": {
+    "050_medium": {
+      "csp": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1401.6897314209295,
+        "avg_gap": 12.678759092167075,
+        "avg_reduction": 0.0,
+        "avg_cpu": 0.009375
+      },
+      "hc": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1089.3225908367303,
+        "avg_gap": -12.45296434601424,
+        "avg_reduction": 22.32373598270367,
+        "avg_cpu": 2.0
+      },
+      "sa": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1080.7453040673545,
+        "avg_gap": -13.11155309738487,
+        "avg_reduction": 22.917294950532558,
+        "avg_cpu": 2.0
+      },
+      "relocate": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1111.0409575547606,
+        "avg_gap": -10.63468257201088,
+        "avg_reduction": 20.714081394320775,
+        "avg_cpu": 0.25
+      },
+      "swap": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1140.0921454197492,
+        "avg_gap": -8.36226676931137,
+        "avg_reduction": 18.69436166287276,
+        "avg_cpu": 0.25
+      },
+      "2-opt": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1102.4956499868567,
+        "avg_gap": -11.341883286135324,
+        "avg_reduction": 21.352146011654778,
+        "avg_cpu": 0.25
+      }
+    },
+    "050_hard": {
+      "csp": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1396.0722256163072,
+        "avg_gap": 9.176865128616699,
+        "avg_reduction": 0.0,
+        "avg_cpu": 0.0
+      },
+      "hc": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1350.47602670011,
+        "avg_gap": 5.575632755136963,
+        "avg_reduction": 3.2856583883692623,
+        "avg_cpu": 2.0
+      },
+      "sa": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1350.2588538811783,
+        "avg_gap": 5.556736495800182,
+        "avg_reduction": 3.3032261627305273,
+        "avg_cpu": 2.0
+      },
+      "relocate": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1350.558426370322,
+        "avg_gap": 5.58223077805656,
+        "avg_reduction": 3.2797236630823376,
+        "avg_cpu": 0.25
+      },
+      "swap": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1350.8916241706277,
+        "avg_gap": 5.607647855149579,
+        "avg_reduction": 3.2572536745779583,
+        "avg_cpu": 0.25
+      },
+      "2-opt": {
+        "instances": 20,
+        "feasible": 20,
+        "failure_pct": 0.0,
+        "avg_cost": 1351.185338076617,
+        "avg_gap": 5.631692645179589,
+        "avg_reduction": 3.2340274469358294,
+        "avg_cpu": 0.25
+      }
+    }
+  }
+}
